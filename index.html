@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- Only its own code runs here, and it talks to the rates and to Dropbox only. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.currency-api.pages.dev https://*.dropboxapi.com;
+        object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Expenses">
+    <title>Expenses Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <style>
+        :root { color-scheme: light dark }
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden }
+        .message { display: grid; place-content: center; height: 100%; padding: 0 32px; text-align: center; font: 17px system-ui }
+        .message[hidden], #unsaved[hidden] { display: none }
+        #unsaved { position: fixed; z-index: 1; inset: 0 0 auto; padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+            text-align: center; font: 15px system-ui; color: #fff; background: #b3261e }
+    </style>
+    <script src="before.js"></script>
+</head>
+<body>
+<div id="splash" class="message">Загрузка…<br>Loading…</div>
+<div id="second-tab" class="message" hidden>Приложение уже открыто в другой вкладке.<br>The app is open in another tab.</div>
+<div id="unsaved" hidden>Браузер не сохраняет данные: новые записи пропадут. Сделайте копию в файл.<br>The browser isn’t saving: new entries will be lost. Back up to a file.</div>
+<div id="failed" class="message" hidden>Приложение не запустилось. Обновите страницу или браузер.<br>The app didn’t start. Reload the page or update the browser.</div>
+<script src="expenses.js"></script>
+<script src="after.js"></script>
+</body>
+</html>
