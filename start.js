@@ -66,7 +66,7 @@
     } catch (e) { console.warn('The new version waits', e); }
 
     const app = document.createElement('script');
-    app.src = 'expenses.js?v=e70441b6173c6a11';
+    app.src = 'expenses.js?v=87956730cdb1c843';
     app.onerror = () => stop('failed');
     document.body.append(app);
 
