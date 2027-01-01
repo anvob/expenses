@@ -99,6 +99,12 @@
     };
     find('password-device').onclick = () => { if (take && isNewRight()) askDevice(true); };
     find('password-cancel').onclick = close;
+    // The browser's «back» (WebBack.kt): whether the form took it. While a try goes on, it stays.
+    window.passwordBack = () => {
+        if (form.hidden) return false;
+        if (form.dataset.mode !== 'open' && !find('password-go').disabled) close();
+        return true;
+    };
     form.onkeydown = event => {
         if (event.key === 'Escape' && form.dataset.mode !== 'open' && !find('password-go').disabled) close();
         event.stopPropagation();
