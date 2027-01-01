@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,7 @@
         object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Expenses">
     <title>Expenses Tracker</title>
@@ -17,20 +18,63 @@
     <link rel="apple-touch-icon" href="icon.png">
     <style>
         :root { color-scheme: light dark }
-        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden }
-        .message { display: grid; place-content: center; height: 100%; padding: 0 32px; text-align: center; font: 17px system-ui }
-        .message[hidden], #unsaved[hidden] { display: none }
-        #unsaved { position: fixed; z-index: 1; inset: 0 0 auto; padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
-            text-align: center; font: 15px system-ui; color: #fff; background: #b3261e }
+        html { height: 100% }
+        body { position: fixed; inset: 0; margin: 0; overflow: hidden; display: flex; flex-direction: column }
+        #app { position: relative; flex: 1; min-height: 0; overflow: hidden }
+        :root[lang=ru] .en, :root[lang=en] .ru, [hidden] { display: none !important }
+        .message { position: fixed; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 12px; padding: 0 32px; text-align: center; font: 17px/1.4 system-ui; background: Canvas; color: CanvasText }
+        .message > * { max-width: 420px }
+        .message button { font: inherit; padding: 10px 20px; border: 1px solid currentColor; border-radius: 22px; background: none; color: inherit }
+        .bar { order: -1; padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+            text-align: center; font: 15px/1.4 system-ui; color: #fff; background: #b3261e }
+        .bar button { font: inherit; color: inherit; background: none; border: 0; text-decoration: underline }
     </style>
-    <script src="before.js"></script>
 </head>
 <body>
-<div id="splash" class="message">Загрузка…<br>Loading…</div>
-<div id="second-tab" class="message" hidden>Приложение уже открыто в другой вкладке.<br>The app is open in another tab.</div>
-<div id="unsaved" hidden>Браузер не сохраняет данные: новые записи пропадут. Сделайте копию в файл.<br>The browser isn’t saving: new entries will be lost. Back up to a file.</div>
-<div id="failed" class="message" hidden>Приложение не запустилось. Обновите страницу или браузер.<br>The app didn’t start. Reload the page or update the browser.</div>
-<script src="expenses.js"></script>
-<script src="after.js"></script>
+<!-- What Compose draws goes into it: it empties the element it is given. -->
+<div id="app"></div>
+<div id="splash" class="message">
+    <div class="ru">Загрузка…</div><div class="en">Loading…</div>
+    <div id="slow" hidden><div class="ru">Загружается дольше обычного. Проверьте интернет.</div><div class="en">This takes longer than usual. Check the connection.</div></div>
+</div>
+<div id="second-tab" class="message" hidden>
+    <div class="ru">Приложение уже открыто в другой вкладке. Закройте её и нажмите «Обновить».</div>
+    <div class="en">The app is open in another tab. Close that one and press “Reload”.</div>
+    <button class="reload"><span class="ru">Обновить</span><span class="en">Reload</span></button>
+</div>
+<div id="old-browser" class="message" hidden>
+    <div class="ru">Этот браузер слишком старый. Нужен Safari 18.2, Chrome 119, Firefox 120 или новее. Ваши записи целы.</div>
+    <div class="en">This browser is too old. Safari 18.2, Chrome 119, Firefox 120 or later is needed. Your entries are safe.</div>
+</div>
+<div id="failed" class="message" hidden>
+    <div class="ru">Приложение не запустилось. Ваши записи не тронуты. Проверьте интернет и попробуйте ещё раз.</div>
+    <div class="en">The app didn’t start. Your entries are untouched. Check the connection and try again.</div>
+    <button class="reload"><span class="ru">Попробовать ещё раз</span><span class="en">Try again</span></button>
+</div>
+<div id="newer" class="message" hidden>
+    <div class="ru">Записи сохранены более новой версией приложения, эта их не прочитает. Обновите её: для этого нужен интернет.</div>
+    <div class="en">Your entries were saved by a later version of the app, which this one can’t read. Update it: this needs the internet.</div>
+    <button class="reload"><span class="ru">Обновить</span><span class="en">Update</span></button>
+</div>
+<div id="damaged" class="message" hidden>
+    <div class="ru">Файл с записями повреждён, открыть его не получилось. Сначала сохраните его: возможно, его удастся восстановить.</div>
+    <div class="en">The file with your entries is damaged and doesn’t open. Save it first: it may be possible to repair.</div>
+    <button id="rescue-save"><span class="ru">Сохранить файл</span><span class="en">Save the file</span></button>
+    <button id="rescue-copy"><span class="ru">Вернуть копию от <span class="copied-at"></span></span><span class="en">Bring back the copy of <span class="copied-at"></span></span></button>
+    <button id="rescue-anew"><span class="ru">Начать заново</span><span class="en">Start anew</span></button>
+    <button id="rescue-sure" hidden><span class="ru">Да, начать с пустого приложения</span><span class="en">Yes, start with an empty app</span></button>
+    <div id="rescue-failed" hidden><span class="ru">Не получилось. Сохраните файл и попробуйте другой способ.</span><span class="en">That didn’t work. Save the file and try another way.</span></div>
+</div>
+<div id="unsaved" class="bar" hidden>
+    <span class="ru">Браузер не сохраняет записи. Не закрывайте страницу и сделайте копию в файл: «Настройки» → «Данные и синхронизация».</span>
+    <span class="en">The browser isn’t saving your entries. Keep the page open and back up to a file: Settings → Data and sync.</span>
+</div>
+<div id="code-lost" class="bar" hidden>
+    <span class="ru">Код входа не прочитался, блокировка выключена. Задайте его заново в настройках.</span>
+    <span class="en">The code couldn’t be read, so the lock is off. Set it again in the settings.</span>
+    <button><span class="ru">Понятно</span><span class="en">Got it</span></button>
+</div>
+<script src="start.js?v=b17c42529f358a7c"></script>
 </body>
 </html>

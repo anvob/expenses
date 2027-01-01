@@ -5,7 +5,7 @@
   {"name":"currency-api","url":"https://github.com/fawazahmed0/exchange-api","license":"CC0-1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"},
   {"name":"Decompose","version":"3.6.2","url":"https://github.com/arkivanov/Decompose","license":"Apache-2.0","text":"Apache-2.0"},
   {"name":"Essenty","version":"2.7.1","url":"https://github.com/arkivanov/Essenty","license":"Apache-2.0","text":"Apache-2.0"},
-  {"name":"fflate","version":"0.8.2","url":"https://github.com/101arrowz/fflate","license":"MIT","text":"fflate"},
+  {"name":"fflate","version":"0.8.4","url":"https://github.com/101arrowz/fflate","license":"MIT","text":"fflate"},
   {"name":"Jetpack Compose","version":"1.11.2","url":"https://developer.android.com/jetpack/compose","license":"Apache-2.0","text":"Apache-2.0"},
   {"name":"js-joda","url":"https://github.com/js-joda/js-joda","license":"BSD-3-Clause","text":"js-joda"},
   {"name":"Koin","version":"4.2.2","url":"https://github.com/InsertKoinIO/koin","license":"Apache-2.0","text":"Apache-2.0"},
