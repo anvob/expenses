@@ -2,8 +2,9 @@
 // published with (its SHA-256). So the app starts from here at once, whatever the network, and an update cut off in the
 // middle leaves the version before. :webApp:site writes the version and the list; without them (a build for trying)
 // everything goes to the network.
-const VERSION = '6548db7e7d628b3f';
+const VERSION = '871c0dff7068ab6b';
 const FILES = {
+    '0e6d45d9be498fedf0ac.wasm': '29aa25bd1a37d0a08fdc0cb28e957f56277d861888b5aa18826850c2231c005b',
     '123.js': 'dfabcaf9388c1a9ea768153c955bc76691028585063e072cd283e8e002dedd71',
     '123.js.LICENSE.txt': '778202a366081c5919fd61bf455bef5a1c57fe5926bfd80771ea2405ae43a5fe',
     '6e23e5428398b92da386.wasm': '46caff5f783599bd1c5d3e5e87959d7cb5102c515aac671c9280664368e71dab',
@@ -38,14 +39,13 @@ const FILES = {
     'composeResources/com.anvob.expenses.shared.generated.resources/font/manrope_semibold.ttf': '6bad1a774228464cc88b8b0271555b266f7a3c64a7bedf15e165fdab4f6ac0ce',
     'composeResources/com.anvob.expenses.shared.generated.resources/values-ru/strings.commonMain.cvr': '7d72295ffe177d5811f4e4356f27b4e15508a683db3533950d8330f4ff347831',
     'composeResources/com.anvob.expenses.shared.generated.resources/values/strings.commonMain.cvr': '3bb789e0da6edd1de37cb794e377d52131e89c7a02427c1ce1495372f62bfeee',
-    'd723b7c6eb728671501c.wasm': '545ff5494eebfb44aeb1cbefd590077f22b7a55272d2f53a531518847c93196d',
-    'expenses.js': 'b5fd0d0c2b0f94ad97d7fb6579f09ecf26bed58616cfb51f8b0cab92c6990784',
+    'expenses.js': '4ad05c7f93ff2d454a53c870c98d6217900c850f9afc1a5c62938c83a62474d7',
     'expenses.js.LICENSE.txt': '5fb54f850700c6eacee3c841ab90c866f2ba65e22a368197f02ccc2ab7020d29',
     'icon.png': 'bf175581ec53a4077e775ebaf1578ae55d6bfd04ec18ef06ccf4a520713da87c',
-    'index.html': 'bd7a4d3905f441d724a36ea7a024e8c61f60a39e80c19861cbfe1580f1940703',
+    'index.html': '34ce98635d0458119a6b863f37ebee8a48baeb383f792e1472482a25df3a0ae5',
     'manifest.json': 'a6557aeaeee0d1df02baf9ee1299f998adf6544251d064cd6e1d58b87d25a458',
     'password.js': '9bc7d8d2f05e997467dbbbf0537ee5aecbab2a5a613b1630ecb37bb8d8582a31',
-    'start.js': '3be6a22dccaf2d199df5082a1cf6cc66eeceb4af1f0f0d4c256b36b14c97e1e1',
+    'start.js': '72c3a5d8aff2df7ea5e7ee42d02be0020cd0411fb14f643ef5f76d1053ef1ff7',
 };
 const CACHE = 'expenses-' + VERSION;
 const scope = self.registration.scope;
