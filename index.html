@@ -26,8 +26,19 @@
             gap: 12px; padding: 0 32px; text-align: center; font: 17px/1.4 system-ui; background: Canvas; color: CanvasText }
         .message > * { max-width: 420px }
         .message button { font: inherit; padding: 10px 20px; border: 1px solid currentColor; border-radius: 22px; background: none; color: inherit }
+        #password { z-index: 3; overflow: auto }
+        #password h1 { font-size: 22px; margin: 0 }
+        #password input { font: inherit; box-sizing: border-box; width: 100%; max-width: 340px; padding: 12px 16px; border: 1px solid GrayText;
+            border-radius: 14px; background: Field; color: FieldText }
+        #password small { font-size: 14px; opacity: .8 }
+        #password .plain { border: 0; text-decoration: underline; padding: 6px }
+        #password-forgot-text { display: flex; flex-direction: column; align-items: center; gap: 12px }
+        #password .problem { color: light-dark(#c62f2f, #ff7a72) }
+        #password button:disabled { opacity: .5 }
+        #password .user { display: none }
         .bar { order: -1; padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
             text-align: center; font: 15px/1.4 system-ui; color: #fff; background: #b3261e }
+        .bar { position: relative; z-index: 4 }
         .bar button { font: inherit; color: inherit; background: none; border: 0; text-decoration: underline }
     </style>
 </head>
@@ -66,6 +77,59 @@
     <button id="rescue-sure" hidden><span class="ru">Да, начать с пустого приложения</span><span class="en">Yes, start with an empty app</span></button>
     <div id="rescue-failed" hidden><span class="ru">Не получилось. Сохраните файл и попробуйте другой способ.</span><span class="en">That didn’t work. Save the file and try another way.</span></div>
 </div>
+<!-- Over the entries while the page is left, when there is a password. -->
+<div id="cover" class="message" hidden></div>
+<form id="password" class="message" hidden novalidate>
+    <h1>
+        <span data-in="open"><span class="ru">Введите пароль</span><span class="en">Enter the password</span></span>
+        <span data-in="new"><span class="ru">Пароль и шифрование</span><span class="en">Password and encryption</span></span>
+        <span data-in="change"><span class="ru">Смена пароля</span><span class="en">Change the password</span></span>
+        <span data-in="off"><span class="ru">Выключить пароль</span><span class="en">Turn the password off</span></span>
+        <span data-in="device"><span class="ru">Лицо или отпечаток</span><span class="en">Face or fingerprint</span></span>
+    </h1>
+    <div data-in="new">
+        <div class="ru">Записи в этом браузере будут зашифрованы. Забытый пароль не восстановить: останутся только ваши копии в файле, а они не шифруются. Удобнее всего фраза из нескольких слов.</div>
+        <div class="en">The entries in this browser will be encrypted. A forgotten password can’t be recovered: only your backup files remain, and those aren’t encrypted. A phrase of a few words works best.</div>
+    </div>
+    <div data-in="off">
+        <div class="ru">Записи останутся в браузере незашифрованными.</div>
+        <div class="en">The entries will stay in the browser unencrypted.</div>
+    </div>
+    <div data-in="device">
+        <div class="ru">Устройство создаст ключ доступа и будет открывать записи, узнав вас. Подтвердите паролем. Запомните его: он понадобится, если ключ пропадёт.</div>
+        <div class="en">The device will make a passkey and open the entries once it has recognised you. Confirm with the password, and remember it: it’s needed if the passkey is lost.</div>
+    </div>
+    <input class="user" type="text" autocomplete="username" value="Expenses Tracker" readonly tabindex="-1">
+    <input id="password-current" type="password" autocomplete="current-password">
+    <input id="password-new" type="password" autocomplete="new-password">
+    <input id="password-again" type="password" autocomplete="new-password">
+    <div role="alert">
+        <div class="problem" data-is="wrong" hidden><span class="ru">Неверный пароль</span><span class="en">Wrong password</span></div>
+        <div class="problem" data-is="short" hidden><span class="ru">Нужно не меньше 8 знаков</span><span class="en">At least 8 characters are needed</span></div>
+        <div class="problem" data-is="digits" hidden><span class="ru">Из одних цифр нужно не меньше 12. Лучше добавьте буквы</span><span class="en">Digits alone need at least 12. Better add letters</span></div>
+        <div class="problem" data-is="differ" hidden><span class="ru">Пароли не совпадают</span><span class="en">The passwords differ</span></div>
+        <div class="problem" data-is="cancelled" hidden><span class="ru">Устройство не подтвердило, что это вы. Попробуйте ещё раз или введите пароль</span><span class="en">The device didn’t confirm it’s you. Try again or enter the password</span></div>
+        <div class="problem" data-is="unsupported" hidden><span class="ru">Этот браузер или устройство не умеет открывать записи так. Пароль работает как раньше</span><span class="en">This browser or device can’t open the entries this way. The password works as before</span></div>
+        <div class="problem" data-is="failed" hidden><span class="ru">Не получилось: браузер не сохранил изменения. Всё осталось как было, попробуйте ещё раз.</span><span class="en">That didn’t work: the browser didn’t save the change. All is as it was, try again.</span></div>
+    </div>
+    <button id="password-go">
+        <span data-in="open"><span class="ru">Открыть</span><span class="en">Open</span></span>
+        <span data-in="new"><span class="ru">Зашифровать</span><span class="en">Encrypt</span></span>
+        <span data-in="change"><span class="ru">Сменить</span><span class="en">Change</span></span>
+        <span data-in="off"><span class="ru">Выключить</span><span class="en">Turn off</span></span>
+        <span data-in="device"><span class="ru">Продолжить</span><span class="en">Continue</span></span>
+    </button>
+    <button id="password-device" type="button" hidden><span class="ru">По лицу или отпечатку</span><span class="en">By face or fingerprint</span></button>
+    <small id="password-wait" hidden><span class="ru">Секунду…</span><span class="en">One moment…</span></small>
+    <button id="password-cancel" type="button" class="plain" data-in="new change off device"><span class="ru">Отмена</span><span class="en">Cancel</span></button>
+    <button id="password-forgot" type="button" class="plain" data-in="open"><span class="ru">Забыли пароль?</span><span class="en">Forgot the password?</span></button>
+    <div id="password-forgot-text" hidden>
+        <div class="ru">Без пароля записи не открыть никому. Можно стереть их в этом браузере и вернуть из копии в файле: «Настройки» → «Данные и синхронизация».</div>
+        <div class="en">Nobody can open the entries without the password. You can erase them in this browser and bring them back from a backup file: Settings → Data and sync.</div>
+        <button id="password-erase" type="button" class="plain"><span class="ru">Стереть все записи в этом браузере</span><span class="en">Erase all entries in this browser</span></button>
+        <button id="password-erase-sure" type="button" class="problem" hidden><span class="ru">Да, стереть. Вернуть их будет можно только из копии</span><span class="en">Yes, erase. Only a backup will bring them back</span></button>
+    </div>
+</form>
 <div id="unsaved" class="bar" hidden>
     <span class="ru">Браузер не сохраняет записи. Не закрывайте страницу и сделайте копию в файл: «Настройки» → «Данные и синхронизация».</span>
     <span class="en">The browser isn’t saving your entries. Keep the page open and back up to a file: Settings → Data and sync.</span>
@@ -75,6 +139,7 @@
     <span class="en">The code couldn’t be read, so the lock is off. Set it again in the settings.</span>
     <button><span class="ru">Понятно</span><span class="en">Got it</span></button>
 </div>
-<script src="start.js?v=b17c42529f358a7c"></script>
+<script src="password.js?v=092bb1a0fd8cd700"></script>
+<script src="start.js?v=092bb1a0fd8cd700"></script>
 </body>
 </html>

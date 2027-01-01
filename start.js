@@ -21,6 +21,13 @@
     }
     document.documentElement.lang = navigator.language.startsWith('ru') ? 'ru' : 'en';
 
+    // The theme chosen in the app (WebAppTheme), for what the page shows itself.
+    window.showTheme = () => {
+        const theme = localStorage.getItem('expenses.theme');
+        document.documentElement.style.colorScheme = theme === 'LIGHT' ? 'light' : theme === 'DARK' ? 'dark' : '';
+    };
+    showTheme();
+
     // Tried again once as it is; then with the app's files (never the entries) taken anew, where the network answers.
     for (const button of document.querySelectorAll('.reload')) button.onclick = async () => {
         const again = !find('newer').hidden || (!find('failed').hidden && sessionStorage.getItem('expenses.again'));
@@ -59,7 +66,7 @@
     } catch (e) { console.warn('The new version waits', e); }
 
     const app = document.createElement('script');
-    app.src = 'expenses.js?v=b17c42529f358a7c';
+    app.src = 'expenses.js?v=092bb1a0fd8cd700';
     app.onerror = () => stop('failed');
     document.body.append(app);
 

@@ -2,13 +2,12 @@
 // published with (its SHA-256). So the app starts from here at once, whatever the network, and an update cut off in the
 // middle leaves the version before. :webApp:site writes the version and the list; without them (a build for trying)
 // everything goes to the network.
-const VERSION = 'b17c42529f358a7c';
+const VERSION = '092bb1a0fd8cd700';
 const FILES = {
     '123.js': 'dfabcaf9388c1a9ea768153c955bc76691028585063e072cd283e8e002dedd71',
     '123.js.LICENSE.txt': '778202a366081c5919fd61bf455bef5a1c57fe5926bfd80771ea2405ae43a5fe',
     '6e23e5428398b92da386.wasm': '46caff5f783599bd1c5d3e5e87959d7cb5102c515aac671c9280664368e71dab',
     '72d3f7f6377471b503d4.wasm': '179b9ead9276152427a51ff88a9e670fb35a13ff432713f9fdf0a4788ecdb3b5',
-    '85f6be48b04b80f658af.wasm': '4ea59d6acfcbdc6107a9d2f24c4b6d113bffd3a2a676d5cf21986d3e5910db6f',
     'af1b9e28c5875ab5a8e4.js': 'd43b6e9fd407d2032dd7db148d22884abdf5e0c04fe71662be808230f5effef3',
     'af1b9e28c5875ab5a8e4.js.LICENSE.txt': '95109473d02844d98cc9b8d51c83b57517e1f4c71b8118ec0f18873b55441fe4',
     'composeResources/com.anvob.expenses.shared.generated.resources/files/licenses/Apache-2.0.txt': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30',
@@ -37,14 +36,16 @@ const FILES = {
     'composeResources/com.anvob.expenses.shared.generated.resources/font/manrope_medium.ttf': 'f433e5d333be1128d8ec8a28b8aadd0314d10e14e4105406076666bc830fc15d',
     'composeResources/com.anvob.expenses.shared.generated.resources/font/manrope_regular.ttf': 'a13d9b41b0a471ce58f0e46d377fa3cc76615e4632c3b15eb397caadf7a13f0a',
     'composeResources/com.anvob.expenses.shared.generated.resources/font/manrope_semibold.ttf': '6bad1a774228464cc88b8b0271555b266f7a3c64a7bedf15e165fdab4f6ac0ce',
-    'composeResources/com.anvob.expenses.shared.generated.resources/values-ru/strings.commonMain.cvr': '8cbdca298438082a260e0a90f5b2f1b2ab01ad6096a0f4b9348da04e11314fe4',
-    'composeResources/com.anvob.expenses.shared.generated.resources/values/strings.commonMain.cvr': '66b39c61d73156b78aaf51a5d40e7423ef0b59533c053b3e4cd6e17b1e52927c',
-    'expenses.js': 'da4a4da038b6e183c556a63ee419f3a48da391f2fad966125aa0ac0232986a2a',
+    'composeResources/com.anvob.expenses.shared.generated.resources/values-ru/strings.commonMain.cvr': 'f8c3f80190fc170c8c5358f2793d3c7e908267180b39f91831c493ed7ce01751',
+    'composeResources/com.anvob.expenses.shared.generated.resources/values/strings.commonMain.cvr': 'e2c2a11673806b3dde611f5131d48193040a682c0ef03537c128daaec711f765',
+    'd8362ee9e88e354abc32.wasm': '641f3a42841fb5baf411962be8a140249b226ac9ec9d6def6f19123805c289fa',
+    'expenses.js': '62ef4d3970de0889d3c284a7e40dfcf39b44d0b246195a298e552ec49bc81d0d',
     'expenses.js.LICENSE.txt': '5fb54f850700c6eacee3c841ab90c866f2ba65e22a368197f02ccc2ab7020d29',
     'icon.png': 'bf175581ec53a4077e775ebaf1578ae55d6bfd04ec18ef06ccf4a520713da87c',
-    'index.html': '7572d3670f8eed2afda78f33ad221418f30c004831e9bb78373d4752bbd26216',
+    'index.html': '7ecfdf2dbe1f01898f5bba8c914a0fba1720b0ab63b57a4894ba935bc3e65eff',
     'manifest.json': 'a6557aeaeee0d1df02baf9ee1299f998adf6544251d064cd6e1d58b87d25a458',
-    'start.js': 'd5d0e22ad145da420a03af65e0d59827cf4295a6076ba03bfd8de758470ea14d',
+    'password.js': '6abf02293b80c803968543ef6679b7ecebaba30238af302dfcd0ee2b441cef29',
+    'start.js': 'd6aa141c05590be5562d2b704e7bacc2bab8cad294015ef0f2fed0f6ce7eacf8',
 };
 const CACHE = 'expenses-' + VERSION;
 const scope = self.registration.scope;
