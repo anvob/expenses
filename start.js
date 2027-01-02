@@ -66,8 +66,11 @@
     } catch (e) { console.warn('The new version waits', e); }
 
     const app = document.createElement('script');
-    app.src = 'expenses.js?v=43f063181fa2e351';
-    app.onerror = () => stop('failed');
+    app.src = 'expenses.js?v=88f0fe38d24c90cb';
+    app.onerror = () => {
+        if (navigator.onLine) reports.send([{ kind: 'AppNotLoaded', stack: '' }], false);
+        stop('failed');
+    };
     document.body.append(app);
 
     // Opens without the network once it was opened with it (needs HTTPS or localhost).

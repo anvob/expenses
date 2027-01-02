@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <!-- Only its own code runs here, and it talks to the rates and to Dropbox only. -->
+    <!-- Only its own code runs here, and it talks to the rates, to Dropbox and, for crash reports, to Sentry only. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';
-        img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.currency-api.pages.dev https://*.dropboxapi.com;
+        img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.currency-api.pages.dev https://*.dropboxapi.com https://o4512700932358144.ingest.de.sentry.io;
         object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
@@ -139,7 +139,8 @@
     <span class="en">The code couldn’t be read, so the lock is off. Set it again in the settings.</span>
     <button><span class="ru">Понятно</span><span class="en">Got it</span></button>
 </div>
-<script src="password.js?v=43f063181fa2e351"></script>
-<script src="start.js?v=43f063181fa2e351"></script>
+<script src="reports.js?v=88f0fe38d24c90cb"></script>
+<script src="password.js?v=88f0fe38d24c90cb"></script>
+<script src="start.js?v=88f0fe38d24c90cb"></script>
 </body>
 </html>
