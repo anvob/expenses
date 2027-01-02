@@ -66,9 +66,9 @@
     } catch (e) { console.warn('The new version waits', e); }
 
     const app = document.createElement('script');
-    app.src = 'expenses.js?v=88f0fe38d24c90cb';
+    app.src = 'expenses.js?v=553115caf1fd0d85';
     app.onerror = () => {
-        if (navigator.onLine) reports.send([{ kind: 'AppNotLoaded', stack: '' }], false);
+        if (navigator.onLine) window.reports?.send([{ kind: 'AppNotLoaded', stack: '' }], false);
         stop('failed');
     };
     document.body.append(app);

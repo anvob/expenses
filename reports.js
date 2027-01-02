@@ -3,7 +3,7 @@
 // person by. Without an address to send to (:webApp:site writes it) nothing is sent and the switch isn't shown.
 // Loaded first, so that a page that didn't come is told of too; what happens with no network is lost.
 (() => {
-    const ADDRESS = 'https://ddb8b608c709728b2622e7256ef626c9@o4512700932358144.ingest.de.sentry.io/4512707247734864', RELEASE = 'expenses-web@1.6+547', OFF = 'expenses.reports_off';
+    const ADDRESS = 'https://ddb8b608c709728b2622e7256ef626c9@o4512700932358144.ingest.de.sentry.io/4512707247734864', RELEASE = 'expenses-web@1.6+549', OFF = 'expenses.reports_off';
     const MOST_REPORTS = 10, MOST_LINES = 30, MOST_FRAMES = 60;
     const [, scheme, key, host, project] = /^(https?):\/\/(\w+)@([\w.:-]+)\/(\d+)$/.exec(ADDRESS) ?? [];
     const isAvailable = !!key;
@@ -26,7 +26,7 @@
     const frames = stack => stack.split('\n').map(frame).filter(Boolean).slice(0, MOST_FRAMES).reverse();
 
     const id = () => crypto.randomUUID().replaceAll('-', '');
-    const send = (errors, handled) => {
+    const report = (errors, handled) => {
         if (!isAvailable || !enabled || !errors.length || sent.size >= MOST_REPORTS) return;
         const values = errors.map(({ kind, stack }) => ({
             type: /^[\w$.]{1,80}$/.test(kind) ? kind : 'Error', mechanism: { type: 'generic', handled }, stacktrace: { frames: frames(stack) },
@@ -52,8 +52,13 @@
         }).catch(() => {});
     };
 
+    // Called where something has failed already: a report that can't be made mustn't be one failure more.
+    const send = (errors, handled) => { try { report(errors, handled); } catch (e) { console.warn('No report', e); } };
+
     window.reports = {
         isAvailable,
+        /** By the person, known without the database. */
+        get isTurnedOff() { return kept(OFF); },
         // The demo turns it off for itself, which isn't the person's choice to keep.
         setEnabled(on) {
             enabled = on;
